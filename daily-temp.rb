@@ -19,3 +19,22 @@ def daily_temprature(temperatures)
   end
   result
 end
+
+
+# optimized
+def daily_temprature(temperatures)
+  result = Array.new(temperatures.size, 0)
+
+  stack = []
+
+  temperatures.each_with_index do |current_day_temp, current_index|
+    while !stack.empty? && temperatures[stack.last] < current_day_temp
+      idx = stack.pop
+      result[idx] = current_index - idx
+    end
+
+    stack << current_index
+  end
+
+  result
+end
